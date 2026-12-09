@@ -1,0 +1,2 @@
+# Linux line endings everywhere: CRLF breaks gofmt, lint and shell scripts.
+* text=auto eol=lf
