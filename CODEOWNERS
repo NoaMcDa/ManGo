@@ -1,0 +1,6 @@
+# Staff review these files. On GitLab Premium, changes here need staff approval.
+# Replace @go-training/staff with your real staff group.
+/.gitlab-ci.yml   @go-training/staff
+/CONTRACT.md      @go-training/staff
+/chapters/        @go-training/staff
+/vendor/          @go-training/staff

@@ -1,0 +1,39 @@
+# Copy of the staff lint config, so your editor shows the same warnings as CI.
+# CI uses its own copy inside the image, so editing this file changes nothing there.
+version: "2"
+linters:
+  default: standard        # errcheck, govet, ineffassign, staticcheck, unused
+  enable:
+    - bodyclose            # always close HTTP response bodies
+    - contextcheck         # pass context through, don't drop it
+    - errorlint            # use errors.Is / errors.As, wrap with %w
+    - gosec                # common security mistakes
+    - noctx                # HTTP requests should carry a context
+    - revive               # Go style
+    - misspell
+  settings:
+    errcheck:
+      # Ignoring these in cleanup paths is normal Go.
+      exclude-functions:
+        - (*os.File).Close
+        - (io.Closer).Close
+        - (io.ReadCloser).Close
+        - (*github.com/fsnotify/fsnotify.Watcher).Close
+        - os.Remove
+    gosec:
+      excludes:
+        - G104   # errcheck already covers unchecked errors
+        - G301   # 0755 folders are fine here
+        - G302   # 0644 files are fine here
+        - G304   # the agent reads files from a folder by design
+        - G306   # 0644 files are fine here
+        - G706   # file names in logs are fine here
+        - G404   # math/rand is fine for retry jitter
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters: [noctx, gosec, errcheck, bodyclose]
+formatters:
+  enable:
+    - gofmt
+    - goimports

@@ -1,0 +1,32 @@
+# Operation ManGO pipeline. Runs on every push.
+# Please don't edit this file: it is how the island checks your work.
+#
+# MANGO_CI_IMAGE is set by staff at the group level.
+variables:
+  MANGO_CI_IMAGE: "mango-ci:1.0"
+
+default:
+  image: $MANGO_CI_IMAGE
+
+stages: [check]
+
+lint:
+  stage: check
+  script:
+    - make lint
+
+unit:
+  stage: check
+  script:
+    - go test -race ./...
+
+island:
+  stage: check
+  script:
+    # Runs every chapter from 1 up to the number in .mango-chapter.
+    - island run --repo . --upto "$(cat .mango-chapter)" --out island-out
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths:
+      - island-out/

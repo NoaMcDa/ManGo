@@ -1,0 +1,24 @@
+# Checks that the trainee template itself builds, offline, from vendor/.
+# (The island grader is not public, so it doesn't run here.)
+name: template-check
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GOFLAGS: -mod=vendor
+      GOPROXY: "off"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: make build
+      - run: go vet ./...
+      - run: make test
+      - name: skeleton starts and stops cleanly
+        run: |
+          VAULT_ADDR=127.0.0.1:18080 ./bin/vault & v=$!
+          sleep 1 && curl -fsS 127.0.0.1:18080/healthz
+          kill -TERM $v && wait $v
