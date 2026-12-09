@@ -27,6 +27,8 @@ linters:
         - G302   # 0644 files are fine here
         - G304   # the agent reads files from a folder by design
         - G306   # 0644 files are fine here
+        - G703   # paths come from our own config, not from users
+        - G704   # the vault URL comes from our own config
         - G706   # file names in logs are fine here
         - G404   # math/rand is fine for retry jitter
   exclusions:
