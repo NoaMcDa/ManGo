@@ -21,7 +21,7 @@ project of the unit like any other.
 
 1. Runs chapters 1 to 6 back to back.
 2. Runs `golangci-lint` with the staff config.
-3. If Docker is available in the job, builds `deploy/Dockerfile`, checks the image size and calls `/healthz` inside the container. If not, it says so, and staff check the Dockerfile in review.
+3. If Docker is available in the job, builds `deploy/Dockerfile` from the repo root, checks the image size, and runs the container with only `VAULT_ADDR=0.0.0.0:8080` set, then calls `/healthz`. Your image must provide a writable `VAULT_DATA_DIR` itself. If Docker isn't available, the island says so, and staff check the Dockerfile in review.
 
 **Pass:** everything green, plus an approved review. This is the one manual step
 of the course.
