@@ -1,17 +1,17 @@
 # Operation ManGO pipeline on GitHub: the same three checks as .gitlab-ci.yml
 # (lint, unit, island) plus the scoreboard. The island here is the compiled
-# grader from this repo's island-1.0 release; its source is not public.
+# grader from the island-bin branch; its source is not public.
 name: mango
 on:
   push:
-    branches-ignore: [scoreboard]
+    branches-ignore: [scoreboard, island-bin]
   pull_request:
   workflow_dispatch:
 
 env:
   GOFLAGS: -mod=vendor
   GOTOOLCHAIN: local
-  ISLAND_URL: https://github.com/NoaMcDa/ManGo/releases/download/island-1.0
+  ISLAND_URL: https://raw.githubusercontent.com/NoaMcDa/ManGo/island-bin
   LINT_VERSION: v2.16.0
 
 jobs:

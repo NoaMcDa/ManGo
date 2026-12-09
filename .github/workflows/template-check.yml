@@ -3,7 +3,7 @@
 name: template-check
 on:
   push:
-    branches-ignore: [scoreboard]
+    branches-ignore: [scoreboard, island-bin]
   pull_request:
 jobs:
   build:
