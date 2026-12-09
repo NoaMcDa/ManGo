@@ -4,11 +4,12 @@
 # MANGO_CI_IMAGE is set by staff at the group level.
 variables:
   MANGO_CI_IMAGE: "mango-ci:1.0"
+  MANGO_SCOREBOARD_PROJECT: "go-training/mango-mission"
 
 default:
   image: $MANGO_CI_IMAGE
 
-stages: [check]
+stages: [check, score]
 
 lint:
   stage: check
@@ -30,3 +31,16 @@ island:
     expire_in: 30 days
     paths:
       - island-out/
+
+# Sends the island's score to the class scoreboard (the `scoreboard` branch
+# of the staff repo). Runs only when staff have set SCOREBOARD_TOKEN.
+scoreboard:
+  stage: score
+  needs: [island]
+  rules:
+    - if: $SCOREBOARD_TOKEN && $CI_PROJECT_PATH != $MANGO_SCOREBOARD_PROJECT
+      when: always
+  allow_failure: true
+  script:
+    - export MANGO_SCOREBOARD_URL="${CI_SERVER_PROTOCOL}://scoreboard:${SCOREBOARD_TOKEN}@${CI_SERVER_HOST}:${CI_SERVER_PORT}/${MANGO_SCOREBOARD_PROJECT}.git"
+    - sh scripts/submit-score.sh island-out/score.json

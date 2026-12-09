@@ -83,6 +83,31 @@ git commit -am "start chapter 2" && git push
 From now on the island also re-checks every earlier chapter, so a change that
 breaks chapter 1 is caught at once.
 
+## The scoreboard 🏆
+
+Every island run (in CI or with `make island`) ends with a score line and
+writes `island-out/score.json`: per chapter, pass or fail, time, mangoes saved,
+and the peak memory in chapter 4.
+
+```
+🏆 Score for dana: ch1 ✓ 0:07 · ch2 ✓ 0:04 · ch3 ✓ 0:08
+```
+
+Scores go to the `scoreboard` branch of the staff repo, and the board in the
+room shows them:
+
+- **CI does it for you** when staff have set it up (the `scoreboard` job).
+- **No CI runner?** Run `make island`, then `make submit`. The first time, tell
+  git where the staff repo is: `git remote add upstream <staff mango-mission URL>`.
+
+Your name comes from `git config user.name` (or `make island MANGO_NAME=dana`).
+Ranking: most chapters cleared in order, then the lowest total time. There are
+records too: first to clear each chapter, fastest harvest (chapter 3), fastest
+tsunami recovery (chapter 6), and lowest memory on the DNA map (chapter 4).
+
+Score files are signed by the island. Edit one and the board ignores it. The
+only way up the board is a faster, leaner agent.
+
 ## Where things are
 
 ```
@@ -94,7 +119,8 @@ mango-mission/
 ├── cmd/agent/         skeleton agent
 ├── cmd/vault/         skeleton vault
 ├── deploy/Dockerfile  chapter 7
-├── Makefile           build, test, lint, island
+├── Makefile           build, test, lint, island, submit
+├── scripts/           submit-score.sh (used by make submit and CI)
 ├── tools.go           keeps the allowed libraries vendored, ignore it
 └── vendor/            the allowed libraries
 ```
