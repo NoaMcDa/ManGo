@@ -6,8 +6,7 @@ the script that turns them into a web page.
 ## How scores get here
 
 Every island run writes `island-out/score.json`: your name, and for each
-chapter whether it passed, how long it took, how many mangoes were saved and
-(chapter 4) the peak memory. The island signs the file, so a hand-edited score
+chapter whether it passed and the measured results the board compares. The island signs the file, so a hand-edited score
 is ignored by the board.
 
 - **With a CI runner:** the `scoreboard` job in your pipeline sends it for you
@@ -29,8 +28,9 @@ hand.
 
 ## Ranking
 
-1. Most chapters cleared, counted in order from chapter 1.
-2. Then the lowest total time (your best passing time per chapter, added up).
-
-Records: first to clear each chapter, fastest harvest (chapter 3), fastest
-tsunami recovery (chapter 6), lowest memory on the DNA map (chapter 4).
+The board compares results, not who finished first. Each passing chapter is
+worth up to 100 points for its measured result (ch1 delivery lag, ch2 storm
+recovery lag, ch3 files/s, ch4 MB/s and memory, ch5 storage per unique byte,
+ch6 tsunami recovery lag, ch7 image size). The best result in the class gets
+100, others in proportion. A trainee's best passing run per chapter counts.
+"Best results" shows the top three in every category.
