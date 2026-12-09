@@ -1,0 +1,79 @@
+# Operation ManGO pipeline on GitHub: the same three checks as .gitlab-ci.yml
+# (lint, unit, island) plus the scoreboard. The island here is the compiled
+# grader from this repo's island-1.0 release; its source is not public.
+name: mango
+on:
+  push:
+    branches-ignore: [scoreboard]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  GOFLAGS: -mod=vendor
+  GOTOOLCHAIN: local
+  ISLAND_URL: https://github.com/NoaMcDa/ManGo/releases/download/island-1.0
+  LINT_VERSION: v2.16.0
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod, cache: false }
+      - name: install golangci-lint and the staff lint config
+        run: |
+          GOFLAGS= go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$LINT_VERSION
+          curl -fsSL -o /tmp/golangci.yml "$ISLAND_URL/golangci.yml"
+      - run: make lint MANGO_LINT_CONFIG=/tmp/golangci.yml
+
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod, cache: false }
+      - run: go test -race ./...
+
+  island:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GOPROXY: "off"
+      MANGO_LINT_CONFIG: /tmp/golangci.yml
+      MANGO_NAME: ${{ github.actor }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod, cache: false }
+      - name: install the island, golangci-lint and the staff lint config
+        run: |
+          GOFLAGS= GOPROXY=https://proxy.golang.org go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$LINT_VERSION
+          curl -fsSL -o /tmp/golangci.yml "$ISLAND_URL/golangci.yml"
+          curl -fsSL -o /usr/local/bin/island "$ISLAND_URL/island"
+          chmod +x /usr/local/bin/island
+          island version
+      - name: island (chapters 1 to .mango-chapter)
+        run: island run --repo . --upto "$(cat .mango-chapter)" --out island-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: island-out
+          path: island-out/
+          retention-days: 30
+
+  scoreboard:
+    needs: island
+    if: always() && github.event_name == 'push' && (needs.island.result == 'success' || needs.island.result == 'failure')
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: island-out, path: island-out }
+      - name: send the score to the scoreboard branch
+        env:
+          MANGO_SCOREBOARD_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: sh scripts/submit-score.sh island-out/score.json

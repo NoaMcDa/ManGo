@@ -85,13 +85,29 @@ breaks chapter 1 is caught at once.
 
 ## The scoreboard 🏆
 
-Every island run (in CI or with `make island`) ends with a score line and
-writes `island-out/score.json`: per chapter, pass or fail, time, mangoes saved,
-and the peak memory in chapter 4.
+Passing is the minimum. The scoreboard compares **how well** your agent works.
+Every island run (in CI or with `make island`) ends with a score line of
+measured results and writes `island-out/score.json`:
 
 ```
-🏆 Score for dana: ch1 ✓ 0:07 · ch2 ✓ 0:04 · ch3 ✓ 0:08
+🏆 Score for dana: ch1 ✓ 0.22 s · ch2 ✓ 1.13 s · ch3 ✓ 140 files/s · ch4 ✓ 177 MB/s 9 MB
 ```
+
+| Chapter | Measured | Better is |
+|---|---|---|
+| 1 First contact | delivery lag: how long after the last file appears until all are in the vault | lower |
+| 2 Storm | recovery lag under dropped and corrupted uploads | lower |
+| 3 Harvest | throughput, files per second | higher |
+| 4 DNA map | transfer speed (MB/s) and agent memory (MB), half the points each | speed higher, memory lower |
+| 5 Spy | vault storage per unique byte (1.00x = no duplicates) | lower |
+| 6 Tsunami | recovery lag after the crashes | lower |
+| 7 Launch day | image size | lower |
+
+Each passing chapter is worth up to 100 points: the best result in the class
+gets 100, everyone else in proportion. A failed chapter scores nothing, so fast
+and wrong never pays. Your best passing result per chapter counts. Tiny
+differences don't count (lags under 0.5 s, memory under 20 MB, storage under
+1.00x and images under 2 MB all score as the best).
 
 Scores go to the `scoreboard` branch of the staff repo, and the board in the
 room shows them:
@@ -101,10 +117,6 @@ room shows them:
   git where the staff repo is: `git remote add upstream <staff mango-mission URL>`.
 
 Your name comes from `git config user.name` (or `make island MANGO_NAME=dana`).
-Ranking: most chapters cleared in order, then the lowest total time. There are
-records too: first to clear each chapter, fastest harvest (chapter 3), fastest
-tsunami recovery (chapter 6), and lowest memory on the DNA map (chapter 4).
-
 Score files are signed by the island. Edit one and the board ignores it. The
 only way up the board is a faster, leaner agent.
 
