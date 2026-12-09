@@ -1,0 +1,18 @@
+{
+  "name": "NoaMcDa",
+  "commit": "f9a2eb2",
+  "island": "1.0-gh",
+  "seed": 66747,
+  "finished": "2026-12-09T23:24:24Z",
+  "chapters": [
+    {
+      "chapter": 1,
+      "pass": false,
+      "seconds": 57.30302808,
+      "saved": 0,
+      "total": 20,
+      "peak_mem_mb": 18.5234375
+    }
+  ],
+  "sig": "c6616cba403adf7f13f8900e8b30f0a47138f3dce14a7de4f496763bc84837b3"
+}
