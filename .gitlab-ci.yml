@@ -1,0 +1,13 @@
+# Builds the scoreboard page. Runs on the scoreboard branch only.
+variables:
+  MANGO_CI_IMAGE: "mango-ci:1.0"
+
+pages:
+  image: $MANGO_CI_IMAGE
+  rules:
+    - if: $CI_COMMIT_BRANCH == "scoreboard"
+  script:
+    - island board --scores scores --out public/index.html
+  artifacts:
+    paths:
+      - public
