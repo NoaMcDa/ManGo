@@ -1,6 +1,6 @@
-# Operation ManGO 🥭
+# Operation ManGO
 
-**Classified · Mission file · 2087**
+**Classified | Mission file | 2087**
 
 Every mango on Earth is extinct, except one secret orchard on a sinking island.
 Sensors in the orchard write files into a folder: photos, temperatures, the DNA
@@ -83,14 +83,14 @@ git commit -am "start chapter 2" && git push
 From now on the island also re-checks every earlier chapter, so a change that
 breaks chapter 1 is caught at once.
 
-## The scoreboard 🏆
+## The scoreboard
 
 Passing is the minimum. The scoreboard compares **how well** your agent works.
 Every island run (in CI or with `make island`) ends with a score line of
 measured results and writes `island-out/score.json`:
 
 ```
-🏆 Score for dana: ch1 ✓ 0.22 s · ch2 ✓ 1.13 s · ch3 ✓ 140 files/s · ch4 ✓ 177 MB/s 9 MB
+Score for dana: ch1 ok 0.22 s | ch2 ok 1.13 s | ch3 ok 140 files/s | ch4 ok 177 MB/s 9 MB
 ```
 
 | Chapter | Measured | Better is |
@@ -124,17 +124,17 @@ only way up the board is a faster, leaner agent.
 
 ```
 mango-mission/
-├── README.md          this file
-├── CONTRACT.md        the only fixed rules
-├── .mango-chapter     the chapter you're on
-├── chapters/          one folder per chapter: story, task, what the island checks
-├── cmd/agent/         skeleton agent
-├── cmd/vault/         skeleton vault
-├── deploy/Dockerfile  chapter 7
-├── Makefile           build, test, lint, island, submit
-├── scripts/           submit-score.sh (used by make submit and CI)
-├── tools.go           keeps the allowed libraries vendored, ignore it
-└── vendor/            the allowed libraries
+|-- README.md          this file
+|-- CONTRACT.md        the only fixed rules
+|-- .mango-chapter     the chapter you're on
+|-- chapters/          one folder per chapter: story, task, what the island checks
+|-- cmd/agent/         skeleton agent
+|-- cmd/vault/         skeleton vault
+|-- deploy/Dockerfile  chapter 7
+|-- Makefile           build, test, lint, island, submit
+|-- scripts/           submit-score.sh (used by make submit and CI)
+|-- tools.go           keeps the allowed libraries vendored, ignore it
+`-- vendor/            the allowed libraries
 ```
 
 Feel free to add `internal/` packages, tests, benchmarks, or anything else.
@@ -145,4 +145,4 @@ Feel free to add `internal/` packages, tests, benchmarks, or anything else.
 - The `island` job's artifacts hold your programs' logs and `island-result.json`.
 - Ask your chapter 3 and 6 review partner, then the staff.
 
-🥭 No mango gets left behind.
+No mango gets left behind.

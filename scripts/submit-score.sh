@@ -57,7 +57,7 @@ while [ "$try" -le 5 ]; do
   git -C "$work/board" -c user.name="$name" -c user.email="$name@mango.invalid" \
     commit --quiet -m "score: $name $stamp"
   if git -C "$work/board" push --quiet origin scoreboard; then
-    echo "🏆 Score sent for $name. Look at the board!"
+    echo "Score sent for $name. Look at the board!"
     exit 0
   fi
   echo "submit: someone pushed at the same time, retrying ($try/5)"
