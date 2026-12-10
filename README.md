@@ -1,4 +1,4 @@
-# 🥭 Operation ManGO scoreboard
+# Operation ManGO scoreboard
 
 This branch holds the class scores. It has no Go code: only score files and
 the script that turns them into a web page.
